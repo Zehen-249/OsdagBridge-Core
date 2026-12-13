@@ -33,8 +33,6 @@ dependencies:
   - pip:
       - openseespy>=3.2.2.6
       - opsvis>=1.0
-      - --find-links ./vendor
-      - opensees-analyzer==1.0.0
       - -e git+https://github.com/zehen-249/osdag-core.git@cleanup/remove-redundant-files#egg=osdag-core
       - -e .
 
