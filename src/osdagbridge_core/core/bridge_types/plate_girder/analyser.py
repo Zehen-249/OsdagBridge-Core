@@ -3728,7 +3728,7 @@ class BridgeGrillageModel:
             Pre-computed results dataset.  When omitted, ``self.model.get_results()``
             is called internally.
         dev : bool
-            If True, also dump the dict to tools/bridge_plot_data.json.
+            If True, also dump the dict to dev_dumps/bridge_plot_data.json.
         """
         if self.model is None:
             raise RuntimeError(

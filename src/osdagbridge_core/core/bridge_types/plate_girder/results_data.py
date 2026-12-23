@@ -86,7 +86,7 @@ class LazyLoadcaseResults(Mapping):
     def __len__(self):
         return len(self._keys)
 
-_TOOLS_DIR = Path(__file__).resolve().parents[5] / "tools"
+from osdagbridge_core.core.utils.user_paths import DEV_DUMPS_DIR as _TOOLS_DIR
 
 # ---------------- LOADCASE CLASSIFICATION ---------------- #
 
@@ -262,7 +262,7 @@ def dump_full_data(
     edge_dist : float
         Deck overhang distance in metres (0.0 when no overhang).
     out_path : str | Path, optional
-        Destination JSON path.  Defaults to ``tools/bridge_full_data.json``.
+        Destination JSON path.  Defaults to ``dev_dumps/bridge_full_data.json``.
 
     Returns
     -------
@@ -296,7 +296,7 @@ def restructure_data(
 ) -> dict:
     """
     Restructure xarray analysis results into a flat dict for plot_generator and
-    any other consumer.  Optionally dumps to tools/bridge_plot_data.json.
+    any other consumer.  Optionally dumps to dev_dumps/bridge_plot_data.json.
 
     Uses all available ospgrillage APIs to extract metadata (nodes, groups) 
     and results (forces, displacements, reactions, shell results).
@@ -311,7 +311,7 @@ def restructure_data(
     edge_dist : float
         Deck overhang distance in metres (0.0 when no overhang).
     dev : bool
-        If True, also write the result to tools/bridge_plot_data.json.
+        If True, also write the result to dev_dumps/bridge_plot_data.json.
 
     Returns
     -------
@@ -656,7 +656,7 @@ def _build_full_data(model, edge_dist: float = 0.0, dataset=None, lazy: bool = F
 
 
 def _dump_crossbracing(data: dict) -> None:
-    """Write raw crossbracing Vz forces to tools/crossbracing_results.json."""
+    """Write raw crossbracing Vz forces to dev_dumps/crossbracing_results.json."""
     import math
     import warnings as _warnings
 
@@ -798,7 +798,7 @@ def _extract_osdag_summary(result: dict) -> dict:
 
 def enrich_crossbracing_dump(pair_designs: dict) -> None:
     """
-    Update tools/crossbracing_results.json with Osdag design results.
+    Update dev_dumps/crossbracing_results.json with Osdag design results.
 
     Parameters
     ----------
@@ -1329,7 +1329,7 @@ def build_forces_summary(result_handler, load_effects_cache: dict) -> dict:
 
 
 def _dump(data: dict, filename: str = "bridge_plot_data.json") -> None:
-    """Write data to tools/<filename>."""
+    """Write data to dev_dumps/<filename>."""
     _TOOLS_DIR.mkdir(exist_ok=True)
     out_path = _TOOLS_DIR / filename
     with open(out_path, "w") as f:
@@ -1341,7 +1341,7 @@ def _dump(data: dict, filename: str = "bridge_plot_data.json") -> None:
 
 def _plot_dev(model, ds_all) -> None:
     """
-    Generate interactive plotly HTML files in tools/plots/ using the
+    Generate interactive plotly HTML files in dev_dumps/plots/ using the
     ospgrillage plotting API.  Called only when dev=True.
 
     Files produced

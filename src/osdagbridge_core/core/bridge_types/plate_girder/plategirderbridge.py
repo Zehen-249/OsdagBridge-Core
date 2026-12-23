@@ -2,7 +2,6 @@ from __future__ import annotations
 import sqlite3
 import re
 import types
-from pathlib import Path
 from .ui_fields import FrontendData
 from .dto import (
     ConcreteProperties,
@@ -286,7 +285,7 @@ from osdagbridge_core.core.bridge_components.super_structure.shear_studs.geometr
 from osdagbridge_core.core.utils.logger import bridge_logger
 from osdagbridge_core.core.bridge_types.plate_girder.designer import (BridgeConfig, IRC22CapacityCalculator, DCREngine, DemandEnvelope, design_envelope_engine,)
 
-_DB_PATH = Path(__file__).resolve().parents[2] / "data" / "ResourceFiles" / "Intg_osdag.sqlite"
+from osdagbridge_core.core.utils.user_paths import DATABASE_PATH as _DB_PATH
 
 # Steel constants (same values used in analyser.py __main__)
 _STEEL_E0       = 200 * GPa    # Initial elastic modulus (Pa)
@@ -406,7 +405,7 @@ class PlateGirderBridge:
         # Central ospgrillage / OpenSeesPy memory-release policy (see OpsMemoryGuard).
         self.memory = OpsMemoryGuard(self)
 
-        # When True, design() writes tools/bridge_full_data.json. Off by default.
+        # When True, design() writes dev_dumps/bridge_full_data.json. Off by default.
         self.dump_json: bool = False
 
     @staticmethod
@@ -974,7 +973,7 @@ class PlateGirderBridge:
 
     def _export_cad_figures(self, cad_generator) -> dict:
         """
-        Export 4 CAD views to the fixed internal Images folder.
+        Export 4 CAD views to CAD_IMAGES_DIR.
         Returns { ReportFigures_attr: absolute_path } for each view.
         Returns {} on any failure. Never raises.
         """
@@ -982,14 +981,9 @@ class PlateGirderBridge:
         import logging
         _log = logging.getLogger(__name__)
 
-        # ── Resolve save path: core/data/ResourceFiles/Images/ ───────
-        resource_files_dir = os.path.normpath(os.path.join(
-            os.path.dirname(os.path.abspath(__file__)),
-            '..', '..', '..', 'core', 'data', 'ResourceFiles'
-        ))
-        figures_dir = os.path.join(resource_files_dir, 'Images')
-        if not os.path.exists(figures_dir):
-            os.makedirs(figures_dir)
+        from osdagbridge_core.core.utils.user_paths import CAD_IMAGES_DIR
+        figures_dir = str(CAD_IMAGES_DIR)
+        os.makedirs(figures_dir, exist_ok=True)
 
         if not cad_generator:
             return {}

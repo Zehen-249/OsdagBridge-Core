@@ -16,7 +16,7 @@ __version__ = "1.0.0"
 CORE_DIR = Path(__file__).resolve().parent
 DATA_DIR = CORE_DIR / "core" / "data"
 RESOURCE_DIR = DATA_DIR / "ResourceFiles"
-DATABASE_PATH = RESOURCE_DIR / "Intg_osdag.sqlite"
+from osdagbridge_core.core.utils.user_paths import DATABASE_PATH
 PROJECT_LOCATION_DIR = DATA_DIR / "project_location"
 
 # Extend package search path to include the 'core' directory.

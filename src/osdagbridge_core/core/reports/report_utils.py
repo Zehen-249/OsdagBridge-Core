@@ -707,8 +707,6 @@ class ReportChartGenerator:
     def _save_bar_chart(self, filename, labels, values, xlabel, ylabel, title, colors):
        
         os.makedirs(self.output_dir, exist_ok=True)
-        os.environ.setdefault("MPLCONFIGDIR", os.path.join(self.output_dir, "mplconfig"))
-        os.makedirs(os.environ["MPLCONFIGDIR"], exist_ok=True)
         
         matplotlib.use("Agg", force=True)
         matplotlib.rcParams["pdf.fonttype"] = 42
@@ -737,8 +735,6 @@ class ReportChartGenerator:
     def _save_ur_chart(self, filename, labels, values):
         
         os.makedirs(self.output_dir, exist_ok=True)
-        os.environ.setdefault("MPLCONFIGDIR", os.path.join(self.output_dir, "mplconfig"))
-        os.makedirs(os.environ["MPLCONFIGDIR"], exist_ok=True)
         
         matplotlib.use("Agg", force=True)
         matplotlib.rcParams["pdf.fonttype"] = 42

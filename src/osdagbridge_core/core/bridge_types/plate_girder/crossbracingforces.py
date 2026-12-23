@@ -130,7 +130,6 @@ import re
 import sqlite3
 import time
 import warnings
-from pathlib import Path
 from typing import Optional
 
 import pandas as pd
@@ -198,7 +197,7 @@ from osdagbridge_core.core.utils.common import (
     KEY_TD_ED_BOTTOM_CHORD_PROP_RV, KEY_TD_ED_BOTTOM_CHORD_PROP_ZZ, KEY_TD_ED_BOTTOM_CHORD_PROP_ZV, KEY_TD_ED_BOTTOM_CHORD_PROP_ZUZ, KEY_TD_ED_BOTTOM_CHORD_PROP_ZUV,
 )
 
-_DB_PATH = Path(__file__).resolve().parents[2] / "data" / "ResourceFiles" / "Intg_osdag.sqlite"
+from osdagbridge_core.core.utils.user_paths import DATABASE_PATH as _DB_PATH, DEV_DUMPS_DIR
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -893,7 +892,8 @@ class CrossBracingForces:
         same shape.
         """
         if dev:
-            out = Path(__file__).parents[5] / "tools" / "crossbracing_forces_dict.json"
+            DEV_DUMPS_DIR.mkdir(exist_ok=True)
+            out = DEV_DUMPS_DIR / "crossbracing_forces_dict.json"
             out.write_text(json.dumps(forces_dict, indent=2))
             print(f"[CrossBracing] dev dump → {out}")
 

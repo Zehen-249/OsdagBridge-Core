@@ -1674,7 +1674,7 @@ KEY_TERRAIN_TYPE = ["plain", "obstructed"]
 
 from pathlib import Path
 import sqlite3
-_DB_PATH = Path(__file__).resolve().parents[1] / "data" / "ResourceFiles" / "Intg_osdag.sqlite"
+from osdagbridge_core.core.utils.user_paths import DATABASE_PATH as _DB_PATH
 
 def connectdb(table_name: str) -> list[str]:
     """
@@ -1758,37 +1758,6 @@ def get_angle_section_properties(designation: str) -> dict:
     return dict(row)
 
 
-import platform
-import os
-
-def get_documents_folder():
-    system = platform.system()
-
-    if system == "Windows":
-        # Windows: typically C:\Users\Username\Documents
-        docs_path = Path.home() / "Documents"
-        if not docs_path.exists():
-            docs_path = Path.home() / "OneDrive" / "Documents"
-    elif system == "Darwin":  # macOS
-        # macOS: typically /Users/Username/Documents
-        docs_path = Path.home() / "Documents"
-    elif system == "Linux":
-        # Linux: typically /home/username/Documents
-        # Also check XDG_DOCUMENTS_DIR for custom locations
-        xdg_docs = os.environ.get("XDG_DOCUMENTS_DIR")
-        if xdg_docs:
-            docs_path = Path(xdg_docs)
-        else:
-            docs_path = Path.home() / "Documents"
-    else:
-        # Fallback to home directory for unknown systems
-        docs_path = Path.home()
-
-    # Ensure the directory exists, otherwise fall back to home
-    if not docs_path.exists():
-        docs_path = Path.home()
-    return str(docs_path)
-
 # ------- Database Interaction -------------------------------------------------------------
 """Standalone girder section catalog — no UI dependencies.
 
@@ -1810,15 +1779,7 @@ from typing import Dict, Optional
 
 # ── Database location ─────────────────────────────────────────────────────────
 
-def _locate_database() -> Path:
-    current = Path(__file__).resolve()
-    for parent in current.parents:
-        candidate = parent / "core" / "data" / "ResourceFiles" / "Intg_osdag.sqlite"
-        if candidate.exists():
-            return candidate
-    return current.parents[4] / "core" / "data" / "ResourceFiles" / "Intg_osdag.sqlite"
-
-DB_PATH = _locate_database()
+DB_PATH = _DB_PATH
 
 # ── Data container ────────────────────────────────────────────────────────────
 

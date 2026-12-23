@@ -6,9 +6,8 @@ This module handles mapping custom metadata properties to IFC elements.
 import uuid
 import ifcopenshell
 import sqlite3
-from pathlib import Path
 
-_DB_PATH = Path(__file__).resolve().parents[1] / "data" / "ResourceFiles" / "Intg_osdag.sqlite"
+from osdagbridge_core.core.utils.user_paths import DATABASE_PATH as _DB_PATH
 
 def create_ifc_guid():
     return ifcopenshell.guid.compress(uuid.uuid4().hex)

@@ -78,7 +78,7 @@
 #                                            │           └── returns ReportPayload dataclass
 #                                            │
 #                                            ├── self._export_cad_figures(cad_generator)
-#                                            │    └── exports 4 headless views to ResourceFiles/Images
+#                                            │    └── exports 4 headless views to CAD_IMAGES_DIR
 #                                            │    └── wires paths onto payload.figures (girder_3d, etc.)
 #                                            │
 #                                            ├── self.build_figure_grillage() → grillage_fig (matplotlib)
